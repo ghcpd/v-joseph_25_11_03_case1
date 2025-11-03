@@ -1,0 +1,25 @@
+Missing or incomplete documentation identified from source inspection:
+
+1. Celery worker and Redis dependency
+   - Code reference: `tasks.py` (`celery = Celery("tasks", broker="redis://localhost:6379/0", backend="redis://localhost:6379/0")`)
+   - Issue: README.md only instructs `pip install` and `python app.py`. It omits the requirement to have Redis running and to start a Celery worker for background jobs. Without these services the API endpoints that call `.delay()` fail.
+
+2. Additional asynchronous endpoints beyond `/add`
+   - Code reference: `app.py` (`/multiply`, `/upload`, `/result/<task_id>`, `/ping` routes)
+   - Issue: README.md documents only the `/add` endpoint. There is no mention of the multiplication API, the file upload/processing API, the status polling endpoint, or the health check.
+
+3. File processing workflow and uploads directory
+   - Code reference: `app.py` (`UPLOAD_DIR = "uploads"`, `upload()` view) and `tasks.py` (`process_file_task`)
+   - Issue: Documentation does not explain that uploaded files are saved under an `uploads/` folder, that the `process_file_task` counts words in uploaded files, or that users need to ensure the directory exists (created on startup) and manage its contents.
+
+4. Background maintenance and workflow orchestration tasks
+   - Code reference: `tasks.py` (`cleanup_task`, `complex_workflow` using `chain`)
+   - Issue: README.md omits mention of the periodic cleanup job intended to remove temporary files and the composite workflow that chains arithmetic tasks. These features affect operational expectations and required scheduling configuration.
+
+5. Environment configuration and debugging utilities
+   - Code reference: `app.py` (`app.run(port=5000, debug=True)`, `/ping` endpoint)
+   - Issue: Documentation lacks guidance on configuring the application port, debug mode, or the `/ping` health endpoint for monitoring.
+
+6. Dependency management and virtual environment usage
+   - Observed state: Project ships with a `.venv` folder and relies on Flask, Celery, and Redis drivers.
+   - Issue: README.md does not mention using the provided virtual environment, generating a `requirements.txt`, or installing worker/test dependencies (`pytest` if using supplied tests).
