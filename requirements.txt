@@ -1,0 +1,6 @@
+flask
+celery
+redis
+pytest
+requests
+flower  # optional monitoring
