@@ -1,0 +1,13 @@
+Hello world! This is a sample text file for testing the file upload functionality.
+
+It contains multiple lines and various words to test the word count feature.
+
+The process_file_task should count all the words in this file and return the result.
+
+Some additional content:
+- Python is great
+- Flask makes web development easy
+- Celery handles async tasks
+- Redis is fast and reliable
+
+Total: This file should have a specific word count that the API will calculate.
