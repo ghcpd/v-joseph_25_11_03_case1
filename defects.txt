@@ -1,0 +1,21 @@
+Missing or incomplete documentation items:
+
+1. Celery & Redis dependency is undocumented. `tasks.py` instantiates `Celery("tasks", broker="redis://localhost:6379/0", backend="redis://localhost:6379/0")`, but the README never mentions the need to run a Redis server nor how to configure the broker/backend URLs.
+
+2. Celery worker process is not explained. All API routes call `.delay(...)` (e.g., `add_task.delay` in `app.py:add()`), so the README should instruct users to start a Celery worker (e.g., `celery -A tasks worker --loglevel=info`) before hitting the API.
+
+3. The asynchronous task pattern (returning `task_id` and requiring polling via `/result/<task_id>`) is undocumented. `app.py:result()` exposes the status endpoint but the README only documents `/add`.
+
+4. Additional API endpoints are missing:
+   • `/multiply` (`app.py:multiply`) performs batch multiplication via `multiply_task`.
+   • `/upload` (`app.py:upload`) uploads a file to `uploads/` and offloads processing to `process_file_task`.
+   • `/ping` (`app.py:ping`) provides a health-check endpoint.
+
+5. Background processing features are undocumented:
+   • `tasks.py:process_file_task` reads uploaded files and returns word counts.
+   • `tasks.py:cleanup_task` is designed as a periodic job that cleans leftover `.tmp` files in `uploads/` but the README never mentions scheduling it (e.g., via Celery beat).
+   • `tasks.py:complex_workflow` chains `add_task` and `multiply_task`, illustrating advanced Celery workflows that should be mentioned or removed.
+
+6. File upload behavior and storage expectations are not described. `app.py:upload()` persists files under the `uploads/` directory created by `os.makedirs`, yet the README omits any guidance on permissions, cleanup, or allowable file types.
+
+7. Environment setup instructions are incomplete. The README lists `pip install flask celery redis` but omits running inside the provided virtualenv (`.venv`), and ignores other utilities (e.g., `requests` for examples, `pytest` if tests are provided). More precise installation and configuration steps are needed.
