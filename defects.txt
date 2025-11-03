@@ -1,0 +1,5 @@
+1. Missing documentation for the Celery + Redis task queue setup that powers all asynchronous routes (`tasks.py:celery`, `app.py:add`, `app.py:multiply`, `app.py:upload`, `app.py:result`). The README never mentions that Redis must be running or that a Celery worker has to be started.
+2. Background file processing and upload workflow is undocumented (`app.py:upload`, `tasks.py:process_file_task`). The project silently accepts multipart uploads, stores them under `uploads/`, and queues word-count jobs without any README guidance on usage or storage.
+3. The API surface beyond simple addition is undocumented. Endpoints for multiplication, file processing, task status polling, and health checks (`app.py:multiply`, `app.py:upload`, `app.py:result`, `app.py:ping`) are missing from the README.
+4. Periodic cleanup capabilities are not described (`tasks.py:cleanup_task`). There is no mention that `.tmp` files in `uploads/` can be purged via a Celery task or how to schedule it (e.g., with Celery Beat).
+5. Advanced task orchestration (`tasks.py:complex_workflow`) is absent from the README. Users are unaware of the chained workflow capability and how to trigger it.
